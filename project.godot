@@ -8,6 +8,11 @@
 
 config_version=5
 
+[admob]
+
+general/android/app_id="ca-app-pub-3940256099942544~3347511713"
+general/ios/app_id="ca-app-pub-3940256099942544~1458002511"
+
 [application]
 
 config/name="MinePuzzle"
@@ -18,6 +23,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameSettings="*res://scripts/GameSettings.gd"
+Ads="*res://scripts/Ads.gd"
 
 [display]
 
@@ -26,6 +32,10 @@ window/size/viewport_height=854
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=6
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/admob/plugin.cfg")
 
 [input_devices]
 

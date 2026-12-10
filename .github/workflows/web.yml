@@ -52,8 +52,23 @@ jobs:
           mkdir -p "$DEST"
           mv /tmp/templates/* "$DEST/"
 
+      # Das AdMob-Plugin lädt im Headless-Editor sonst seine Android- und
+      # iOS-Bibliotheken herunter. Für den Web-Export werden sie nicht gebraucht.
+      - name: AdMob-Editor-Plugin für den Web-Export abschalten
+        run: sed -i '/^enabled=PackedStringArray("res:\/\/addons\/admob\/plugin.cfg")$/d' project.godot
+
       - name: Assets importieren
         run: ~/godot/godot --headless --editor --quit || true
+
+      - name: Skripte auf Fehler prüfen
+        run: |
+          set -o pipefail
+          status=0
+          for f in scripts/*.gd; do
+            ~/godot/godot --headless --check-only --script "res://$f" 2>&1 | tee /tmp/check.log || status=1
+            if grep -qE "SCRIPT ERROR|Parse Error|Failed to load script" /tmp/check.log; then status=1; fi
+          done
+          exit $status
 
       - name: Web-Export
         run: |

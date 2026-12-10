@@ -105,8 +105,8 @@ func _ready() -> void:
 
 	menu_button.pressed.connect(_on_pause_menu_opened)
 	flag_mode_button.toggled.connect(_on_flag_mode_toggled)
-	play_again_button.pressed.connect(restart_game)
-	back_to_menu_button.pressed.connect(_on_back_to_menu_pressed)
+	play_again_button.pressed.connect(_on_play_again_pressed)
+	back_to_menu_button.pressed.connect(_on_result_back_to_menu_pressed)
 	menu_continue_button.pressed.connect(_on_continue_pressed)
 	menu_restart_button.pressed.connect(restart_game)
 	menu_back_button.pressed.connect(_on_back_to_menu_pressed)
@@ -258,6 +258,7 @@ func reveal_all_mines() -> void:
 func show_game_over(won: bool) -> void:
 	game_over_overlay.visible = true
 	game_finished.emit(won)
+	Ads.on_game_finished()
 
 	if won:
 		play_sound(victory_player)
@@ -448,6 +449,16 @@ func animate_game_over() -> void:
 		Vector2.ONE,
 		0.35
 	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+## Buttons im Ergebnis-Fenster: Nach einer beendeten Runde ist eine natürliche
+## Pause, deshalb kann hier (gelegentlich) ein Interstitial kommen.
+func _on_play_again_pressed() -> void:
+	await Ads.show_interstitial_if_due()
+	restart_game()
+
+func _on_result_back_to_menu_pressed() -> void:
+	await Ads.show_interstitial_if_due()
+	_on_back_to_menu_pressed()
 
 func _on_back_to_menu_pressed() -> void:
 	if sound_enabled:

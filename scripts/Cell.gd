@@ -22,7 +22,6 @@ var flag_mode: bool = false
 const LONG_PRESS_TIME: float = 0.3
 ## So weit (px) darf sich der Finger bewegen, bevor der Druck abgebrochen wird
 const PRESS_MOVE_TOLERANCE: float = 12.0
-const LONG_PRESS_VIBRATION_MS: int = 40
 
 var _is_pressing: bool = false
 var _long_press_done: bool = false
@@ -123,8 +122,6 @@ func _on_long_press_timeout(press_id: int) -> void:
 	_long_press_done = true
 	_set_pressed_look(false)
 	_do_secondary_action()
-	if OS.has_feature("mobile"):
-		Input.vibrate_handheld(LONG_PRESS_VIBRATION_MS)
 
 func _on_press_released() -> void:
 	if not _is_pressing:

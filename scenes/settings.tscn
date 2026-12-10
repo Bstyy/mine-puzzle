@@ -159,6 +159,45 @@ layout_mode = 2
 theme_override_constants/separation = 10
 theme_override_styles/separator = SubResource("StyleBoxLine_mnwos")
 
+[node name="LinksList" type="VBoxContainer" parent="SafeArea/Content/SettingsPanel/SettingsLayout"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PrivacyOptionsButton" type="Button" parent="SafeArea/Content/SettingsPanel/SettingsLayout/LinksList"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_r6d6q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_f4mfi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6wm04")
+text = "Privacy Options"
+visible = false
+
+[node name="PrivacyPolicyButton" type="Button" parent="SafeArea/Content/SettingsPanel/SettingsLayout/LinksList"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_r6d6q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_f4mfi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6wm04")
+text = "Privacy Policy"
+visible = false
+
+[node name="LicensesButton" type="Button" parent="SafeArea/Content/SettingsPanel/SettingsLayout/LinksList"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_r6d6q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_f4mfi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6wm04")
+text = "Licenses"
+
 [node name="SettingsPlaceholder" type="Label" parent="SafeArea/Content/SettingsPanel/SettingsLayout" unique_id=109736348]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
