@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dkttvv5cjvpct" path="res://assets/icons/settings-outline.svg" id="3_con2f"]
 [ext_resource type="AudioStream" uid="uid://vpmkhnqsw75x" path="res://assets/sounds/kenney/Audio UI/mouseclick1.ogg" id="4_mhnvy"]
 [ext_resource type="Script" uid="uid://sqtyaij1bjov" path="res://scripts/SafeAreaContainer.gd" id="5_safe0"]
+[ext_resource type="Texture2D" uid="uid://b1u56gtpdie2w" path="res://assets/icons/logo.svg" id="6_logo0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_con2f"]
 shader = ExtResource("2_vjb58")
@@ -125,13 +126,26 @@ layout_mode = 2
 theme_override_constants/separation = 18
 
 [node name="GameLogo" type="TextureRect" parent="SafeArea/Content/MenuLayout" unique_id=751534580]
+custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("6_logo0")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="GameTitle" type="Label" parent="SafeArea/Content/MenuLayout" unique_id=1798118024]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.94509804, 0.95686275, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "MinePuzzle"
+horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="SafeArea/Content/MenuLayout" unique_id=557820253]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.65, 0.78, 1)
+theme_override_font_sizes/font_size = 16
+text = "Read the numbers. Flag the mines."
+horizontal_alignment = 1
 
 [node name="MenuPanel" type="PanelContainer" parent="SafeArea/Content/MenuLayout" unique_id=465314931]
 custom_minimum_size = Vector2(320, 300)
