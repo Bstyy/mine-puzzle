@@ -67,7 +67,11 @@ jobs:
           status=0
           for scene in scenes/*.tscn; do
             echo "::group::$scene"
-            ~/godot/godot --headless --quit-after 30 "res://$scene" > /tmp/check.log 2>&1 || status=1
+            # Godot 4.7 stürzt headless beim Beenden mancher Szenen ab
+            # ("double free"), auch bei unveränderten Szenen wie menu.tscn.
+            # Deshalb zählt nur, ob Skriptfehler gemeldet werden.
+            ~/godot/godot --headless --quit-after 30 "res://$scene" > /tmp/check.log 2>&1 \
+              || echo "::warning::$scene: Godot hat sich headless nicht sauber beendet"
             cat /tmp/check.log
             if grep -qE "SCRIPT ERROR|Parse Error|Failed to load script" /tmp/check.log; then status=1; fi
             echo "::endgroup::"
