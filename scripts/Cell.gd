@@ -12,7 +12,7 @@ var flag_limit_reached: bool = false
 var grid_position: Vector2i = Vector2i.ZERO
 
 ## Ab dieser Dauer (Sekunden) gilt ein Druck als langer Druck und setzt eine Flagge
-const LONG_PRESS_TIME: float = 0.4
+const LONG_PRESS_TIME: float = 0.3
 ## So weit (px) darf sich der Finger bewegen, bevor der Druck abgebrochen wird
 const PRESS_MOVE_TOLERANCE: float = 12.0
 const LONG_PRESS_VIBRATION_MS: int = 40

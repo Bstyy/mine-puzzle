@@ -5,7 +5,7 @@ Ein Minesweeper-artiges Puzzlespiel für Smartphones und Tablets, gebaut mit God
 ## Steuerung
 
 - **Kurzer Tipp / Linksklick:** Feld aufdecken
-- **Langer Druck (0,4 s) / Rechtsklick:** Flagge setzen oder entfernen
+- **Langer Druck (0,3 s) / Rechtsklick:** Flagge setzen oder entfernen
 
 ## Projektstruktur
 
