@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="-40 -40 800 800"><defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D5079"/><stop offset="1" stop-color="#2A3A5E"/></linearGradient>
+<linearGradient id="hot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6CF0E2"/><stop offset="1" stop-color="#22B3AC"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter></defs><rect x="0" y="0" width="224" height="224" rx="44" fill="url(#tile)"/>
+<rect x="248" y="0" width="224" height="224" rx="44" fill="url(#tile)"/>
+<rect x="496" y="0" width="224" height="224" rx="44" fill="#1C2A4D"/>
+<g transform="translate(608 112)"><path d="M-22 -40 L10 -56 L10 56" fill="none" stroke="#78A9FF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="0" y="248" width="224" height="224" rx="44" fill="url(#tile)"/>
+<rect x="248" y="248" width="224" height="224" rx="44" fill="#35D8D0" filter="url(#glow)" opacity=".55"/>
+<rect x="248" y="248" width="224" height="224" rx="44" fill="url(#hot)"/>
+<g transform="translate(248 248)"><rect x="72" y="46" width="20" height="140" rx="10" fill="#0D1630"/><path d="M92 52 L176 88 L92 124 Z" fill="#FF7B8B" stroke="#FF7B8B" stroke-width="10" stroke-linejoin="round"/><rect x="54" y="176" width="64" height="18" rx="9" fill="#0D1630"/></g>
+<rect x="496" y="248" width="224" height="224" rx="44" fill="#1C2A4D"/>
+<g transform="translate(608 360)"><path d="M-22 -40 L10 -56 L10 56" fill="none" stroke="#78A9FF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="0" y="496" width="224" height="224" rx="44" fill="#1C2A4D"/>
+<g transform="translate(112 608)"><path d="M-32 -26 C-30 -66 34 -66 34 -24 C34 4 0 22 -34 54 L36 54" fill="none" stroke="#55D6BE" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="248" y="496" width="224" height="224" rx="44" fill="#1C2A4D"/>
+<g transform="translate(360 608)"><path d="M-32 -26 C-30 -66 34 -66 34 -24 C34 4 0 22 -34 54 L36 54" fill="none" stroke="#55D6BE" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="496" y="496" width="224" height="224" rx="44" fill="#1C2A4D"/>
+<g transform="translate(608 608)"><path d="M-22 -40 L10 -56 L10 56" fill="none" stroke="#78A9FF" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
