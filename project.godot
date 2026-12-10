@@ -12,7 +12,7 @@ config_version=5
 
 config/name="MinePuzzle"
 run/main_scene="uid://8bya7a1y0xk2"
-config/features=PackedStringArray("4.7", "Forward Plus")
+config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [display]
@@ -32,5 +32,8 @@ pointing/emulate_mouse_from_touch=true
 3d/physics_engine="Jolt Physics"
 
 [rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
 
 rendering_device/driver.windows="d3d12"
