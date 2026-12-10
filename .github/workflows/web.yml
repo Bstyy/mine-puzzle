@@ -61,6 +61,9 @@ jobs:
           ~/godot/godot --headless --export-release "Web" build/web/index.html
           test -f build/web/index.pck
 
+      - name: Datenschutzseiten dazulegen
+        run: cp -r site/. build/web/
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
