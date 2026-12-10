@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b1gcay75mc6ul" path="res://scripts/Cell.gd" id="1_upbjj"]
 [ext_resource type="Texture2D" uid="uid://bm13t8vcmecr2" path="res://assets/icons/flag-filled.svg" id="2_nm02e"]
 [ext_resource type="Texture2D" uid="uid://5tianbbuwauw" path="res://assets/icons/bomb-filled.svg" id="3_ds1sf"]
+[ext_resource type="Texture2D" uid="uid://dkm3gmhf3y8wr" path="res://assets/icons/x-filled.svg" id="4_xwrng"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_brhye"]
 bg_color = Color(0.1254902, 0.1764706, 0.3019608, 1)
@@ -68,5 +69,20 @@ offset_transform_enabled = true
 offset_transform_scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 texture = ExtResource("3_ds1sf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WrongFlagIcon" type="TextureRect" parent="." unique_id=1460283391]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.7, 0.7)
+mouse_filter = 2
+texture = ExtResource("4_xwrng")
 expand_mode = 1
 stretch_mode = 5

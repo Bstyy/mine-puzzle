@@ -221,6 +221,7 @@ func _on_cell_clicked(cell: Control) -> void:
 		GAME_OVER = true
 		timer_running = false
 		play_sound(explosion_player)
+		cell.mark_as_hit_mine()
 		reveal_all_mines()
 		lock_all_cells()
 		show_game_over(false)	
@@ -253,11 +254,15 @@ func reveal_neighbors(cell: Control) -> void:
 			if not neighbor.is_revealed:
 				neighbor.reveal()
 
+## Deckt bei einer Niederlage alle Minen auf. Richtig gesetzte Flaggen bleiben
+## stehen, falsch gesetzte werden durchgestrichen.
 func reveal_all_mines() -> void:
 	for row in cells:
 		for cell in row:
 			if cell.has_mine and not cell.is_revealed:
 				cell.reveal()
+			elif cell.is_flagged and not cell.has_mine:
+				cell.show_wrong_flag()
 
 func show_game_over(won: bool) -> void:
 	game_over_overlay.visible = true

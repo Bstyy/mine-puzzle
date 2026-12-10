@@ -31,6 +31,11 @@ var cell_style: StyleBoxFlat
 @onready var number_label: Label = $NumberLabel
 @onready var flag_icon: TextureRect = $"FlagIcon"
 @onready var mine_icon: TextureRect = $"MineIcon"
+@onready var wrong_flag_icon: TextureRect = $"WrongFlagIcon"
+
+const MINE_BG_COLOR: Color = Color("4A3252")
+const HIT_MINE_BG_COLOR: Color = Color("E05260")
+const WRONG_FLAG_BG_COLOR: Color = Color("3A2A44")
 
 func _ready() -> void:
 	# Initializing background
@@ -155,7 +160,7 @@ func reveal() -> void:
 		number_label.text = ""
 		flag_icon.visible = false
 		mine_icon.visible = true
-		cell_style.bg_color = Color("E05260")
+		cell_style.bg_color = MINE_BG_COLOR
 	elif adjacent_mines > 0:
 		number_label.text = str(adjacent_mines)
 		number_label.add_theme_color_override(
@@ -166,6 +171,20 @@ func reveal() -> void:
 		number_label.text = ""
 
 	cell_clicked.emit(self)
+
+## Die Mine, auf die der Spieler getippt hat, wird rot hervorgehoben.
+func mark_as_hit_mine() -> void:
+	cell_style.bg_color = HIT_MINE_BG_COLOR
+	mine_icon.modulate = Color("#FFFFFF")
+
+## Bei einer Niederlage: Flagge auf einem Feld ohne Mine durchstreichen.
+func show_wrong_flag() -> void:
+	if not is_flagged or has_mine:
+		return
+	flag_icon.modulate = Color(1, 1, 1, 0.35)
+	wrong_flag_icon.modulate = Color("#FF7B8B")
+	wrong_flag_icon.visible = true
+	cell_style.bg_color = WRONG_FLAG_BG_COLOR
 
 func toggle_flag() -> void:
 	if input_locked or is_revealed:
