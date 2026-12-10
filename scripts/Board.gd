@@ -12,6 +12,12 @@ var flags_placed: int = 0
 
 var GAME_OVER: bool = false
 
+## Minen werden erst beim ersten Aufdecken gelegt (sicherer erster Klick)
+var mines_placed: bool = false
+
+## Wird genau einmal pro Runde gesendet, wenn das Spiel endet
+signal game_finished(won: bool)
+
 var cells: Array = []
 
 const MIN_CELL_SIZE: int = 24
@@ -116,8 +122,6 @@ func _ready() -> void:
 
 	create_board()
 	layout_board()
-	place_mines()
-	calculate_adjacent_mines()
 	update_mine_counter()
 
 func update_mine_counter() -> void:
@@ -136,6 +140,7 @@ func create_board() -> void:
 			cell.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 			cell.grid_position = Vector2i(x, y)
 
+			cell.reveal_started.connect(_on_reveal_started)
 			cell.cell_clicked.connect(_on_cell_clicked)
 			cell.flag_changed.connect(_on_flag_changed)
 			
@@ -146,20 +151,36 @@ func create_board() -> void:
 
 	update_flag_limits()
 
-func place_mines() -> void:
-	var placed_mines: int = 0
+## Legt die Minen so, dass das erste aufgedeckte Feld und seine Nachbarn frei bleiben.
+## Bei sehr vollen Feldern bleibt nur das angeklickte Feld selbst frei.
+## Kosten: ein Durchlauf über alle Felder, also auch bei 12×12 unter einer Millisekunde.
+func place_mines(safe_cell: Control) -> void:
+	var safe_pos: Vector2i = safe_cell.grid_position
+	var keep_neighbors_free: bool = WIDTH * HEIGHT - 9 >= MINE_COUNT
 
-	while placed_mines < MINE_COUNT:
-		var x: int = randi_range(0, WIDTH - 1)
-		var y: int = randi_range(0, HEIGHT - 1)
+	var candidates: Array = []
+	for row in cells:
+		for cell in row:
+			var distance: Vector2i = (cell.grid_position - safe_pos).abs()
+			if cell == safe_cell:
+				continue
+			if keep_neighbors_free and distance.x <= 1 and distance.y <= 1:
+				continue
+			candidates.append(cell)
 
-		var cell = cells[y][x]
+	candidates.shuffle()
 
-		if cell.has_mine:
-			continue
+	for i in range(mini(MINE_COUNT, candidates.size())):
+		candidates[i].has_mine = true
 
-		cell.has_mine = true
-		placed_mines += 1
+	mines_placed = true
+
+func _on_reveal_started(cell: Control) -> void:
+	if mines_placed:
+		return
+
+	place_mines(cell)
+	calculate_adjacent_mines()
 
 func calculate_adjacent_mines() -> void:
 	for y in range(HEIGHT):
@@ -236,6 +257,7 @@ func reveal_all_mines() -> void:
 
 func show_game_over(won: bool) -> void:
 	game_over_overlay.visible = true
+	game_finished.emit(won)
 
 	if won:
 		play_sound(victory_player)
@@ -276,6 +298,11 @@ func create_result_panel_style(border_color: Color) -> StyleBoxFlat:
 	return style
 
 func check_win() -> void:
+	# Bei einer Kettenreaktion wird check_win auf jeder Rekursionsebene
+	# aufgerufen. Ist die Runde schon vorbei, nichts mehr tun.
+	if GAME_OVER:
+		return
+
 	for row in cells:
 		for cell in row:
 			if not cell.has_mine and not cell.is_revealed:
@@ -349,6 +376,7 @@ func restart_game() -> void:
 	update_timer_display()
 	flags_placed = 0
 	GAME_OVER = false
+	mines_placed = false
 	game_over_overlay.visible = false
 	dim_background.modulate.a = 1.0
 	result_panel.scale = Vector2.ONE
@@ -356,8 +384,6 @@ func restart_game() -> void:
 	# Starting new rounnd
 	create_board()
 	layout_board()
-	place_mines()
-	calculate_adjacent_mines()
 	update_mine_counter()
 
 func start_timer() -> void:

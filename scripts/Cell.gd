@@ -1,5 +1,8 @@
 extends Control
 
+## Wird direkt vor dem Aufdecken gesendet, damit das Board beim ersten Zug
+## noch Minen platzieren kann, bevor die Zelle ihre Zahl anzeigt.
+signal reveal_started(cell: Control)
 signal cell_clicked(cell: Control)
 signal flag_changed(is_flagged: bool)
 
@@ -141,6 +144,8 @@ func reveal() -> void:
 		return
 	if is_revealed or is_flagged:
 		return
+
+	reveal_started.emit(self)
 
 	is_revealed = true
 	play_reveal_animation()
