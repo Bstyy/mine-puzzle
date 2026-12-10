@@ -18,7 +18,7 @@ Geprüft im Code (Stand dieses Branches):
 
 - `scripts/GameSettings.gd` schreibt als einzige Stelle in `user://settings.cfg`: Sound an/aus, gewählte Stufe, Größe des eigenen Felds, Bestzeiten. Nichts davon wird übertragen.
 - Es gibt keine Netzwerkzugriffe (kein `HTTPRequest`, keine Analyse, kein Plugin).
-- `scripts/Cell.gd` nutzt `Input.vibrate_handheld()` beim langen Druck.
+- Keine Vibration (der frühere Aufruf in `scripts/Cell.gd` ist entfernt), deshalb braucht Android keine Berechtigung.
 
 Sobald AdMob eingebaut ist, ändert sich das. Die Datenschutzerklärung und die Fragebögen unten gehen schon von AdMob aus. Wenn du **ohne Werbung** startest, lösch Abschnitt 4 der Datenschutzerklärung und beantworte die Fragebögen mit „keine Daten erhoben“ und „keine Werbung“.
 
@@ -48,7 +48,7 @@ Die Seiten liegen in `site/`. Der Web-Workflow veröffentlicht bisher nur `build
 - `https://bstyy.github.io/mine-puzzle/datenschutz/`
 - `https://bstyy.github.io/mine-puzzle/privacy/`
 
-erreichbar sind, muss der Workflow `site/` mit in den Pages-Ordner kopieren. Diese Änderung ist noch nicht gemacht.
+erreichbar sind, kopiert der Workflow `site/` jetzt mit in den Pages-Ordner. Sie sind online, sobald dieser PR auf `main` ist.
 
 **Vor dem Veröffentlichen ausfüllen** (rot markiert): Name, Anschrift, E-Mail, Datum, zuständige Datenschutzbehörde, Name des Menüpunkts für die Datenschutz-Einstellungen, und den Absatz zum Kauf löschen oder behalten. Lass die fertige Fassung, wenn möglich, einmal juristisch gegenlesen.
 
@@ -117,21 +117,19 @@ Vor dem Absenden mit dem Privacy Manifest des eingebauten SDKs abgleichen. Xcode
 
 ## Offene Punkte im Code und in der Konfiguration
 
-Noch nicht gemacht, weil sie Code oder Konfiguration ändern:
+Noch nicht gemacht:
 
-1. **Vibration unter Android:** Im Android-Export ist die Berechtigung `VIBRATE` nicht gesetzt. Ohne sie vibriert das Gerät beim langen Druck nicht. In `export_presets.cfg` unter `[preset.1.options]` `permissions/vibrate=true` setzen.
-2. **AdMob einbauen:** Godot-Plugin für Android und iOS, AdMob-App-IDs, Anzeigenblöcke.
-3. **Einwilligung:** Google UMP-Dialog beim Start, vor der ersten Anzeige. Dazu ein Menüpunkt in den Einstellungen, der den Dialog wieder öffnet (Pflicht für den Widerruf).
-4. **iOS-Tracking-Abfrage:** `NSUserTrackingUsageDescription` mit einem kurzen Text, z. B. „Damit wir dir passendere Werbung zeigen können.“, plus die `SKAdNetworkItems` von Google in der Info.plist.
-5. **app-ads.txt:** AdMob verlangt sie im Hauptverzeichnis der Website, die im Store als Entwickler-Website eingetragen ist. Bei `bstyy.github.io/mine-puzzle` müsste sie unter `bstyy.github.io/app-ads.txt` liegen, also in einem eigenen Repo `Bstyy/bstyy.github.io`.
-6. **Pages-Workflow:** `site/` mit veröffentlichen (siehe oben).
+1. **AdMob einbauen:** Godot-Plugin für Android und iOS, AdMob-App-IDs, Anzeigenblöcke.
+2. **Einwilligung:** Google UMP-Dialog beim Start, vor der ersten Anzeige. Dazu ein Menüpunkt in den Einstellungen, der den Dialog wieder öffnet (Pflicht für den Widerruf).
+3. **iOS-Tracking-Abfrage:** `NSUserTrackingUsageDescription` mit einem kurzen Text, z. B. „Damit wir dir passendere Werbung zeigen können.“, plus die `SKAdNetworkItems` von Google in der Info.plist.
+4. **app-ads.txt:** AdMob verlangt sie im Hauptverzeichnis der Website, die im Store als Entwickler-Website eingetragen ist. Bei `bstyy.github.io/mine-puzzle` müsste sie unter `bstyy.github.io/app-ads.txt` liegen, also in einem eigenen Repo `Bstyy/bstyy.github.io`.
 
 ## Weitere Schritte vor dem Launch
 
 - Google Play, privates Konto: geschlossener Test mit **mindestens 12 Testern, die 14 Tage am Stück** dabei sind. Erst danach lässt sich Produktionszugang beantragen.
 - Android: App Bundle (`.aab`) statt APK hochladen, Upload-Schlüssel sicher aufbewahren, Play App Signing aktivieren.
 - iOS: Build mit Xcode auf einem Mac, Test über TestFlight, Team-ID in `export_presets.cfg` eintragen.
-- Auf echten Geräten prüfen: Notch, Gestenleiste, Vibration, Werbung und Einwilligungsdialog.
+- Auf echten Geräten prüfen: Notch, Gestenleiste, Werbung und Einwilligungsdialog.
 
 ## Quellen
 
