@@ -366,7 +366,7 @@ volume_db = -15.0
 [node name="ExplosionPlayer" type="AudioStreamPlayer" parent="." unique_id=1956579404]
 unique_name_in_owner = true
 stream = ExtResource("5_tipki")
-volume_db = -10.0
+volume_db = -30.0
 
 [node name="VictoryPlayer" type="AudioStreamPlayer" parent="." unique_id=1489721211]
 unique_name_in_owner = true
