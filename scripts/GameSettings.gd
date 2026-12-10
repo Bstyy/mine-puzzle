@@ -25,6 +25,7 @@ const CUSTOM_MAX_ROWS: int = 28
 const CUSTOM_MIN_MINES: int = 1
 ## Das erste Feld und seine 8 Nachbarn bleiben immer minenfrei
 const SAFE_START_CELLS: int = 9
+const CUSTOM_MAX_MINE_DENSITY: float = 0.35
 
 var sound_enabled: bool = true:
 	set(value):
@@ -112,8 +113,16 @@ func _save() -> void:
 	changed.emit()
 
 ## Maximale Minenzahl für das aktuelle Custom-Feld.
+## Zwei Grenzen, die kleinere gilt:
+## - höchstens 35 % Minendichte (Hard liegt bei etwa 21 %), sonst wird das
+##   Spiel zum reinen Raten
+## - mindestens doppelt so viele freie Felder wie die sichere Startzone, damit
+##   der erste Klick nicht schon alle freien Felder aufdeckt und sofort gewinnt
 func get_custom_max_mines() -> int:
-	return maxi(CUSTOM_MIN_MINES, custom_columns * custom_rows - SAFE_START_CELLS)
+	var cells: int = custom_columns * custom_rows
+	var by_density: int = int(floor(cells * CUSTOM_MAX_MINE_DENSITY))
+	var by_free_cells: int = cells - 2 * SAFE_START_CELLS
+	return maxi(CUSTOM_MIN_MINES, mini(by_density, by_free_cells))
 
 func _clamp_custom_mines() -> void:
 	custom_mines = clampi(custom_mines, CUSTOM_MIN_MINES, get_custom_max_mines())
