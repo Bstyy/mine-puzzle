@@ -271,7 +271,18 @@ func show_game_over(won: bool) -> void:
 		result_icon.texture = WIN_ICON
 		result_icon.modulate = Color("#55D6BE")
 		result_title.text = "YOU WIN!"
-		result_description.text = "All mines cleared!\nTime: " + format_time(elapsed_seconds)
+		var level: int = GameSettings.difficulty
+		var previous_best: int = GameSettings.get_best_time(level)
+		var is_new_best: bool = GameSettings.submit_time(level, elapsed_seconds)
+
+		var lines: PackedStringArray = ["All mines cleared!", "Time: " + format_time(elapsed_seconds)]
+		if is_new_best and previous_best >= 0:
+			lines.append("New best time! (before: %s)" % format_time(previous_best))
+		elif is_new_best:
+			lines.append("New best time!")
+		else:
+			lines.append("Best: " + format_time(previous_best))
+		result_description.text = "\n".join(lines)
 		result_title.add_theme_color_override(
 			"font_color", Color("#55D6BE")
 		)
@@ -401,9 +412,7 @@ func start_timer() -> void:
 	timer_running = true
 
 func format_time(total_seconds: int) -> String:
-	var minutes: int = total_seconds / 60
-	var seconds: int = total_seconds % 60
-	return "%02d:%02d" % [minutes, seconds]
+	return GameSettings.format_time(total_seconds)
 
 func update_timer_display() -> void:
 	time_label.text = format_time(elapsed_seconds)
