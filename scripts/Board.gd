@@ -60,7 +60,7 @@ func play_sound(player: AudioStreamPlayer) -> void:
 @onready var menu_back_button: Button = %MenuBackButton
 
 const WIN_ICON: Texture2D = preload("res://assets/icons/trophy-filled-48px.svg")
-const LOSS_ICON: Texture2D = preload("res://assets/icons/bomb-filled-48px.svg")
+const LOSS_ICON: Texture2D = preload("res://assets/icons/bomb-filled.svg")
 
 var elapsed_seconds: int = 0
 var timer_running: bool = false
