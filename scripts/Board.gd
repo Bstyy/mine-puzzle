@@ -41,6 +41,7 @@ func play_sound(player: AudioStreamPlayer) -> void:
 @onready var top_bar: HBoxContainer = %TopBar
 @onready var mine_counter: Label = %MineCounter
 @onready var menu_button: Button = %MenuButton
+@onready var flag_mode_button: Button = %FlagModeButton
 @onready var time_label: Label = %TimeLabel
 
 @onready var game_over_overlay: Control = %GameOverOverlay
@@ -66,6 +67,8 @@ var elapsed_seconds: int = 0
 var timer_running: bool = false
 ## Solange das Pause-Menü offen ist, läuft die Zeit nicht weiter
 var is_paused: bool = false
+## Flaggen-Modus: Tipp setzt Flagge, langer Druck deckt auf. Bleibt über Neustarts erhalten.
+var flag_mode: bool = false
 var timer_accumulator: float = 0.0
 
 const cell_scene: PackedScene = preload("res://scenes/cell.tscn")
@@ -113,6 +116,7 @@ func _ready() -> void:
 	pause_menu.visible = false
 
 	menu_button.pressed.connect(_on_pause_menu_opened)
+	flag_mode_button.toggled.connect(_on_flag_mode_toggled)
 	play_again_button.pressed.connect(restart_game)
 	back_to_menu_button.pressed.connect(_on_back_to_menu_pressed)
 	menu_continue_button.pressed.connect(_on_continue_pressed)
@@ -141,6 +145,7 @@ func create_board() -> void:
 
 			cell.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 			cell.grid_position = Vector2i(x, y)
+			cell.flag_mode = flag_mode
 
 			cell.reveal_started.connect(_on_reveal_started)
 			cell.cell_clicked.connect(_on_cell_clicked)
@@ -471,3 +476,10 @@ func _on_continue_pressed() -> void:
 	play_sound(click_player)
 	pause_menu.visible = false
 	is_paused = false
+
+func _on_flag_mode_toggled(enabled: bool) -> void:
+	flag_mode = enabled
+	play_sound(click_player)
+	for row in cells:
+		for cell in row:
+			cell.flag_mode = enabled

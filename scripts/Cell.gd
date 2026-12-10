@@ -14,6 +14,10 @@ var input_locked: bool = false
 var flag_limit_reached: bool = false
 var grid_position: Vector2i = Vector2i.ZERO
 
+## Flaggen-Modus: kurzer Tipp setzt eine Flagge, langer Druck deckt auf.
+## Wird vom Board gesetzt.
+var flag_mode: bool = false
+
 ## Ab dieser Dauer (Sekunden) gilt ein Druck als langer Druck und setzt eine Flagge
 const LONG_PRESS_TIME: float = 0.3
 ## So weit (px) darf sich der Finger bewegen, bevor der Druck abgebrochen wird
@@ -118,7 +122,7 @@ func _on_long_press_timeout(press_id: int) -> void:
 
 	_long_press_done = true
 	_set_pressed_look(false)
-	toggle_flag()
+	_do_secondary_action()
 	if OS.has_feature("mobile"):
 		Input.vibrate_handheld(LONG_PRESS_VIBRATION_MS)
 
@@ -129,9 +133,23 @@ func _on_press_released() -> void:
 	_is_pressing = false
 	_set_pressed_look(false)
 
-	# Kurzer Druck: aufdecken. Nach einem langen Druck passiert beim Loslassen nichts.
+	# Kurzer Druck: Hauptaktion. Nach einem langen Druck passiert beim Loslassen nichts.
 	if not _long_press_done:
+		_do_primary_action()
+
+## Kurzer Tipp: normal aufdecken, im Flaggen-Modus Flagge setzen/entfernen.
+func _do_primary_action() -> void:
+	if flag_mode:
+		toggle_flag()
+	else:
 		reveal()
+
+## Langer Druck: normal Flagge setzen/entfernen, im Flaggen-Modus aufdecken.
+func _do_secondary_action() -> void:
+	if flag_mode:
+		reveal()
+	else:
+		toggle_flag()
 
 func _cancel_press() -> void:
 	_is_pressing = false
