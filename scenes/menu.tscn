@@ -150,16 +150,25 @@ text = "Difficulty:"
 [node name="DifficultySelect" type="OptionButton" parent="SafeArea/Content/MenuLayout/MenuPanel/PanelLayout" unique_id=1952054562]
 unique_name_in_owner = true
 layout_mode = 2
-item_count = 3
+item_count = 4
 popup/item_0/text = "Easy"
 popup/item_0/id = 0
 popup/item_1/text = "Medium"
 popup/item_1/id = 1
 popup/item_2/text = "Hard"
 popup/item_2/id = 2
+popup/item_3/text = "Custom"
+popup/item_3/id = 3
 
 [node name="DifficultyInfo" type="HBoxContainer" parent="SafeArea/Content/MenuLayout/MenuPanel/PanelLayout" unique_id=1834458383]
 layout_mode = 2
+
+[node name="SizeLabel" type="Label" parent="SafeArea/Content/MenuLayout/MenuPanel/PanelLayout/DifficultyInfo" unique_id=1377260419]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.6, 0.65, 0.78, 1)
+text = "9 × 9 · 12 mines"
 
 [node name="BestTimeLabel" type="Label" parent="SafeArea/Content/MenuLayout/MenuPanel/PanelLayout/DifficultyInfo" unique_id=1209384756]
 unique_name_in_owner = true
@@ -167,7 +176,13 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.39607844, 0.9098039, 0.87058824, 1)
 text = "Best: --:--"
-horizontal_alignment = 1
+horizontal_alignment = 2
+
+[node name="CustomSettings" type="VBoxContainer" parent="SafeArea/Content/MenuLayout/MenuPanel/PanelLayout" unique_id=1066841173]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
 
 [node name="PlayButton" type="Button" parent="SafeArea/Content/MenuLayout/MenuPanel/PanelLayout" unique_id=41863440]
 unique_name_in_owner = true
