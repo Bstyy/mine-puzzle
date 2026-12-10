@@ -29,7 +29,9 @@ const MAX_CELL_SIZE: int = 64
 @onready var victory_player: AudioStreamPlayer = %VictoryPlayer
 @onready var click_player: AudioStreamPlayer = %ClickPlayer
 
-var sound_enabled: bool = true
+var sound_enabled: bool:
+	get:
+		return GameSettings.sound_enabled
 
 func play_sound(player: AudioStreamPlayer) -> void:
 	if sound_enabled:
@@ -84,29 +86,25 @@ func configure_board_size() -> void:
 	CELL_SIZE = clampi(int(floor(minf(cell_w, cell_h))), MIN_CELL_SIZE, MAX_CELL_SIZE)
 
 func configure_difficulty() -> void:
-	var difficulty: int = int(get_tree().get_meta("difficulty", 1))
+	var difficulty: int = GameSettings.difficulty
 
 	match difficulty:
-		0: # Easy
+		GameSettings.Difficulty.EASY:
 			WIDTH = 8
 			HEIGHT = 8
 			MINE_COUNT = 10
 
-		1: # Medium
+		GameSettings.Difficulty.MEDIUM:
 			WIDTH = 10
 			HEIGHT = 10
 			MINE_COUNT = 15
 
-		2: # Hard
+		GameSettings.Difficulty.HARD:
 			WIDTH = 12
 			HEIGHT = 12
 			MINE_COUNT = 30
 
 func _ready() -> void:
-	var settings := ConfigFile.new()
-	settings.load("user://settings.cfg")
-	sound_enabled = settings.get_value("settings", "sound", true)
-	sound_enabled = get_tree().get_meta("sound_enabled", sound_enabled)
 	randomize()
 	configure_difficulty()
 	update_timer_display()
