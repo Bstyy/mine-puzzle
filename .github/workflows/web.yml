@@ -60,13 +60,17 @@ jobs:
       - name: Assets importieren
         run: ~/godot/godot --headless --editor --quit || true
 
-      - name: Skripte auf Fehler prüfen
+      # Jede Szene kurz headless starten (mit Autoloads), damit Skriptfehler
+      # auffallen, bevor sie erst auf dem Handy sichtbar werden.
+      - name: Szenen und Skripte auf Fehler prüfen
         run: |
-          set -o pipefail
           status=0
-          for f in scripts/*.gd; do
-            ~/godot/godot --headless --check-only --script "res://$f" 2>&1 | tee /tmp/check.log || status=1
+          for scene in scenes/*.tscn; do
+            echo "::group::$scene"
+            ~/godot/godot --headless --quit-after 30 "res://$scene" > /tmp/check.log 2>&1 || status=1
+            cat /tmp/check.log
             if grep -qE "SCRIPT ERROR|Parse Error|Failed to load script" /tmp/check.log; then status=1; fi
+            echo "::endgroup::"
           done
           exit $status
 
