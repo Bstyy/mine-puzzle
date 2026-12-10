@@ -53,6 +53,7 @@ func play_sound(player: AudioStreamPlayer) -> void:
 @onready var pause_menu: Control = %PauseMenu
 @onready var dim_background_menu: ColorRect = %DimBackgroundMenu
 @onready var menu_panel: PanelContainer = %MenuPanel
+@onready var menu_continue_button: Button = %MenuContinueButton
 @onready var menu_restart_button: Button = %MenuRestartButton
 @onready var menu_back_button: Button = %MenuBackButton
 
@@ -61,6 +62,8 @@ const LOSS_ICON: Texture2D = preload("res://assets/icons/bomb-filled-48px.svg")
 
 var elapsed_seconds: int = 0
 var timer_running: bool = false
+## Solange das Pause-Menü offen ist, läuft die Zeit nicht weiter
+var is_paused: bool = false
 var timer_accumulator: float = 0.0
 
 const cell_scene: PackedScene = preload("res://scenes/cell.tscn")
@@ -114,6 +117,7 @@ func _ready() -> void:
 	menu_button.pressed.connect(_on_pause_menu_opened)
 	play_again_button.pressed.connect(restart_game)
 	back_to_menu_button.pressed.connect(_on_back_to_menu_pressed)
+	menu_continue_button.pressed.connect(_on_continue_pressed)
 	menu_restart_button.pressed.connect(restart_game)
 	menu_back_button.pressed.connect(_on_back_to_menu_pressed)
 
@@ -264,7 +268,7 @@ func show_game_over(won: bool) -> void:
 		result_icon.texture = WIN_ICON
 		result_icon.modulate = Color("#55D6BE")
 		result_title.text = "YOU WIN!"
-		result_description.text = "All mines cleared!"
+		result_description.text = "All mines cleared!\nTime: " + format_time(elapsed_seconds)
 		result_title.add_theme_color_override(
 			"font_color", Color("#55D6BE")
 		)
@@ -361,6 +365,7 @@ func restart_game() -> void:
 	pause_menu.visible = false
 	dim_background_menu.visible = false
 	menu_panel.visible = false
+	is_paused = false
 
 	# Deleting old cells
 	for row in cells:
@@ -392,14 +397,16 @@ func start_timer() -> void:
 	
 	timer_running = true
 
-func update_timer_display() -> void:
-	var minutes: int = elapsed_seconds / 60
-	var seconds: int = elapsed_seconds % 60
+func format_time(total_seconds: int) -> String:
+	var minutes: int = total_seconds / 60
+	var seconds: int = total_seconds % 60
+	return "%02d:%02d" % [minutes, seconds]
 
-	time_label.text = "%02d:%02d" % [minutes, seconds]
+func update_timer_display() -> void:
+	time_label.text = format_time(elapsed_seconds)
 
 func _process(delta: float) -> void:
-	if not timer_running:
+	if not timer_running or is_paused:
 		return
 
 	timer_accumulator += delta
@@ -422,10 +429,13 @@ func animate_game_over() -> void:
 	result_panel.scale = POPUP_START_SCALE
 
 
-	# Introduce background
+	# Hintergrund einblenden und Panel gleichzeitig aufploppen lassen
 	var tween := create_tween()
+	tween.set_parallel(true)
 
-	tween.parallel().tween_property(
+	tween.tween_property(dim_background, "modulate:a", 1.0, 0.25)
+
+	tween.tween_property(
 		result_panel,
 		"scale",
 		Vector2.ONE,
@@ -440,6 +450,12 @@ func _on_back_to_menu_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/menu.tscn")
 
 func _on_pause_menu_opened() -> void:
+	is_paused = true
 	pause_menu.visible = true
 	dim_background_menu.visible = true
 	menu_panel.visible = true
+
+func _on_continue_pressed() -> void:
+	play_sound(click_player)
+	pause_menu.visible = false
+	is_paused = false
