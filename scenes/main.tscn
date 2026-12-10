@@ -6,7 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://ffenpup2k3r0" path="res://assets/sounds/kenney/Audio Impact/impactSoft_heavy_001.ogg" id="3_tefeu"]
 [ext_resource type="StyleBox" uid="uid://dmdbh81mybwbw" path="res://styles/buttons/BackToMenuNormal.tres" id="3_tipki"]
 [ext_resource type="AudioStream" uid="uid://dqkw2ohak15d" path="res://assets/sounds/kenney/Audio Impact/impactWood_heavy_000.ogg" id="4_tefeu"]
-[ext_resource type="AudioStream" uid="uid://bt3wymtecj5nu" path="res://assets/sounds/explosion.wav" id="5_tipki"]
+[ext_resource type="AudioStream" uid="uid://dgno3oslu4dkw" path="res://assets/sounds/kenney/Sci-Fi Sounds/explosionCrunch_000.ogg" id="5_tipki"]
 [ext_resource type="AudioStream" uid="uid://tfr2lvl2h1va" path="res://assets/sounds/kenney/Audio Jingle/Hit jingles/jingles_HIT06.ogg" id="6_tefeu"]
 [ext_resource type="Script" uid="uid://sqtyaij1bjov" path="res://scripts/SafeAreaContainer.gd" id="8_safe0"]
 [ext_resource type="AudioStream" uid="uid://vpmkhnqsw75x" path="res://assets/sounds/kenney/Audio UI/mouseclick1.ogg" id="7_o6xl0"]
@@ -313,6 +313,7 @@ volume_db = -15.0
 [node name="ExplosionPlayer" type="AudioStreamPlayer" parent="." unique_id=1956579404]
 unique_name_in_owner = true
 stream = ExtResource("5_tipki")
+volume_db = -6.0
 
 [node name="VictoryPlayer" type="AudioStreamPlayer" parent="." unique_id=1489721211]
 unique_name_in_owner = true
