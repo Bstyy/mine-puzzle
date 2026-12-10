@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bhmggoefumr5c"
+path="res://.godot/imported/jingles_PIZZI02.ogg-d1f4205f70f89585c3b886cd7a9981ae.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sounds/kenney/Audio Jingle/Pizzicato jingles/jingles_PIZZI02.ogg"
+dest_files=["res://.godot/imported/jingles_PIZZI02.ogg-d1f4205f70f89585c3b886cd7a9981ae.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

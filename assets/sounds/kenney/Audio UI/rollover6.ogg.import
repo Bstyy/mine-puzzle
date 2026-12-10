@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ckqs87745djbh"
+path="res://.godot/imported/rollover6.ogg-5d95d0d1d176ee0a63f8fe4a4aa5ad51.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sounds/kenney/Audio UI/rollover6.ogg"
+dest_files=["res://.godot/imported/rollover6.ogg-5d95d0d1d176ee0a63f8fe4a4aa5ad51.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

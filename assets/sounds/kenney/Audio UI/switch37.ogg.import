@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cpqvawxc65l6w"
+path="res://.godot/imported/switch37.ogg-66c1ba22f2811febe690daf8cbdd92dd.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sounds/kenney/Audio UI/switch37.ogg"
+dest_files=["res://.godot/imported/switch37.ogg-66c1ba22f2811febe690daf8cbdd92dd.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

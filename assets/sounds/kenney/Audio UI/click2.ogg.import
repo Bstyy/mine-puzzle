@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://4ctb5hdibnod"
+path="res://.godot/imported/click2.ogg-e99aa567b51ac30babe1f38fc236276d.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sounds/kenney/Audio UI/click2.ogg"
+dest_files=["res://.godot/imported/click2.ogg-e99aa567b51ac30babe1f38fc236276d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

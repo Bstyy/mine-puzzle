@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://ddyw8icp0osuq"]
+
+[ext_resource type="Script" uid="uid://b1gcay75mc6ul" path="res://scripts/Cell.gd" id="1_upbjj"]
+[ext_resource type="Texture2D" uid="uid://bm13t8vcmecr2" path="res://assets/icons/flag-filled.svg" id="2_nm02e"]
+[ext_resource type="Texture2D" uid="uid://5tianbbuwauw" path="res://assets/icons/bomb-filled.svg" id="3_ds1sf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_brhye"]
+bg_color = Color(0.1254902, 0.1764706, 0.3019608, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.20392157, 0.26666668, 0.4, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Cell" type="Control" unique_id=1938471172]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -438.0
+offset_bottom = -812.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_upbjj")
+
+[node name="Background" type="Panel" parent="." unique_id=522677275]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_brhye")
+
+[node name="NumberLabel" type="Label" parent="." unique_id=988418443]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FlagIcon" type="TextureRect" parent="." unique_id=900827018]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("2_nm02e")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MineIcon" type="TextureRect" parent="." unique_id=2051407127]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("3_ds1sf")
+expand_mode = 1
+stretch_mode = 5

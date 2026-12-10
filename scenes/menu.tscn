@@ -1,0 +1,197 @@
+[gd_scene format=3 uid="uid://8bya7a1y0xk2"]
+
+[ext_resource type="Script" uid="uid://cl82k2h6lu3ik" path="res://scripts/MainMenu.gd" id="1_yqeox"]
+[ext_resource type="Shader" uid="uid://c4dmkw11jyc0y" path="res://shaders/background_gradient.gdshader" id="2_vjb58"]
+[ext_resource type="Texture2D" uid="uid://dkttvv5cjvpct" path="res://assets/icons/settings-outline.svg" id="3_con2f"]
+[ext_resource type="AudioStream" uid="uid://vpmkhnqsw75x" path="res://assets/sounds/kenney/Audio UI/mouseclick1.ogg" id="4_mhnvy"]
+[ext_resource type="Script" uid="uid://sqtyaij1bjov" path="res://scripts/SafeAreaContainer.gd" id="5_safe0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_con2f"]
+shader = ExtResource("2_vjb58")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vjb58"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.09019608, 0.14901961, 0.2901961, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16078432, 0.2784314, 0.49803922, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_con2f"]
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+bg_color = Color(0.20784314, 0.84705883, 0.8156863, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0wfyh"]
+bg_color = Color(0.14117648, 0.7411765, 0.72156864, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
+bg_color = Color(0.39607844, 0.9098039, 0.87058824, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mhnvy"]
+bg_color = Color(0.09019608, 0.14901961, 0.2901961, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.14117648, 0.7411765, 0.72156864, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g3eks"]
+bg_color = Color(0.09019608, 0.14901961, 0.2901961, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.14117648, 0.7411765, 0.72156864, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ytvr"]
+bg_color = Color(0.09019608, 0.14901961, 0.2901961, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.14117648, 0.7411765, 0.72156864, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[node name="MainMenu" type="Control" unique_id=1820194014]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yqeox")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1253299043]
+material = SubResource("ShaderMaterial_con2f")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03529412, 0.05882353, 0.1254902, 1)
+
+[node name="SafeArea" type="MarginContainer" parent="." unique_id=1733120457]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_safe0")
+
+[node name="Content" type="CenterContainer" parent="SafeArea" unique_id=616272350]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MenuLayout" type="VBoxContainer" parent="SafeArea/Content" unique_id=2010886784]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="GameLogo" type="TextureRect" parent="SafeArea/Content/MenuLayout" unique_id=751534580]
+layout_mode = 2
+
+[node name="GameTitle" type="Label" parent="SafeArea/Content/MenuLayout" unique_id=1798118024]
+layout_mode = 2
+
+[node name="Subtitle" type="Label" parent="SafeArea/Content/MenuLayout" unique_id=557820253]
+layout_mode = 2
+
+[node name="MenuPanel" type="PanelContainer" parent="SafeArea/Content/MenuLayout" unique_id=465314931]
+custom_minimum_size = Vector2(320, 300)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_vjb58")
+
+[node name="PanelLayout" type="VBoxContainer" parent="SafeArea/Content/MenuLayout/MenuPanel" unique_id=578586595]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="DifficultyLabel" type="Label" parent="SafeArea/Content/MenuLayout/MenuPanel/PanelLayout" unique_id=1710805542]
+layout_mode = 2
+text = "Difficulty:"
+
+[node name="DifficultySelect" type="OptionButton" parent="SafeArea/Content/MenuLayout/MenuPanel/PanelLayout" unique_id=1952054562]
+unique_name_in_owner = true
+layout_mode = 2
+item_count = 3
+popup/item_0/text = "Easy"
+popup/item_0/id = 0
+popup/item_1/text = "Medium"
+popup/item_1/id = 1
+popup/item_2/text = "Hard"
+popup/item_2/id = 2
+
+[node name="DifficultyInfo" type="HBoxContainer" parent="SafeArea/Content/MenuLayout/MenuPanel/PanelLayout" unique_id=1834458383]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="SafeArea/Content/MenuLayout/MenuPanel/PanelLayout" unique_id=41863440]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.050980393, 0.08627451, 0.1882353, 1)
+theme_override_colors/font_pressed_color = Color(0.050980393, 0.08627451, 0.1882353, 1)
+theme_override_colors/font_hover_color = Color(0.050980393, 0.08627451, 0.1882353, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.050980393, 0.08627451, 0.1882353, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_con2f")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0wfyh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_sugp2")
+text = "Play"
+
+[node name="SettingsButton" type="Button" parent="SafeArea/Content/MenuLayout/MenuPanel/PanelLayout" unique_id=1097777308]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 56)
+custom_maximum_size = Vector2(56, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.050980393, 0.08627451, 0.1882353, 1)
+theme_override_colors/icon_normal_color = Color(0.39607844, 0.9098039, 0.87058824, 1)
+theme_override_colors/icon_focus_color = Color(0.39607844, 0.9098039, 0.87058824, 1)
+theme_override_colors/icon_pressed_color = Color(0.14117648, 0.7411765, 0.72156864, 1)
+theme_override_colors/icon_hover_color = Color(0.39607844, 0.9098039, 0.87058824, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0.39607844, 0.9098039, 0.87058824, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_mhnvy")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_g3eks")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4ytvr")
+icon = ExtResource("3_con2f")
+icon_alignment = 1
+
+[node name="ClickPlayer" type="AudioStreamPlayer" parent="." unique_id=1944325644]
+stream = ExtResource("4_mhnvy")
+volume_db = -12.0

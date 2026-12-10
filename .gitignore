@@ -1,0 +1,14 @@
+# Godot 4+
+.godot/
+/android/
+*.tmp
+
+# Export-Ausgaben
+/build/
+*.apk
+*.aab
+*.ipa
+
+# OS
+.DS_Store
+Thumbs.db

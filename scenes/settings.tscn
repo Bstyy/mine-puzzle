@@ -1,0 +1,174 @@
+[gd_scene format=3 uid="uid://x0oe1n0ftsuh"]
+
+[ext_resource type="Texture2D" uid="uid://dkm3gmhf3y8wr" path="res://assets/icons/x-filled.svg" id="1_5p8wc"]
+[ext_resource type="Script" uid="uid://dea4qtll5njxn" path="res://scripts/SettingsMenu.gd" id="1_f4mfi"]
+[ext_resource type="Shader" uid="uid://c4dmkw11jyc0y" path="res://shaders/background_gradient.gdshader" id="2_gis3k"]
+[ext_resource type="Texture2D" uid="uid://cegxal7m4rbcw" path="res://assets/icons/sound.svg" id="2_r6d6q"]
+[ext_resource type="AudioStream" uid="uid://vpmkhnqsw75x" path="res://assets/sounds/kenney/Audio UI/mouseclick1.ogg" id="4_f4mfi"]
+[ext_resource type="AudioStream" uid="uid://bxqxxvle75bih" path="res://assets/sounds/kenney/Audio UI/switch35.ogg" id="5_es4n0"]
+[ext_resource type="Script" uid="uid://sqtyaij1bjov" path="res://scripts/SafeAreaContainer.gd" id="6_safe0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_83j8s"]
+shader = ExtResource("2_gis3k")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5p8wc"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+bg_color = Color(0.09019608, 0.14901961, 0.2901961, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.16078432, 0.2784314, 0.49803922, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r6d6q"]
+bg_color = Color(0.09019608, 0.14901961, 0.2901961, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f4mfi"]
+bg_color = Color(0.14901961, 0.23921569, 0.3764706, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6wm04"]
+bg_color = Color(0.1882353, 0.27450982, 0.43529412, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_mnwos"]
+color = Color(0.16078432, 0.2784314, 0.49803922, 1)
+
+[node name="SettingsMenu" type="Control" unique_id=1181859433]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f4mfi")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1804858208]
+material = SubResource("ShaderMaterial_83j8s")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.03529412, 0.05882353, 0.1254902, 1)
+
+[node name="SafeArea" type="MarginContainer" parent="." unique_id=1622950183]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_safe0")
+
+[node name="Content" type="CenterContainer" parent="SafeArea" unique_id=307873449]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SettingsPanel" type="PanelContainer" parent="SafeArea/Content" unique_id=857646144]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5p8wc")
+
+[node name="SettingsLayout" type="VBoxContainer" parent="SafeArea/Content/SettingsPanel" unique_id=428381393]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Header" type="Control" parent="SafeArea/Content/SettingsPanel/SettingsLayout" unique_id=740966978]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="SettingsTitle" type="Label" parent="SafeArea/Content/SettingsPanel/SettingsLayout/Header" unique_id=1397964392]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -85.5
+offset_right = 85.5
+offset_bottom = 39.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="SafeArea/Content/SettingsPanel/SettingsLayout/Header" unique_id=625989629]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_r6d6q")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_f4mfi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6wm04")
+icon = ExtResource("1_5p8wc")
+icon_alignment = 1
+expand_icon = true
+
+[node name="SoundRow" type="HBoxContainer" parent="SafeArea/Content/SettingsPanel/SettingsLayout" unique_id=239333382]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="SoundIcon" type="TextureRect" parent="SafeArea/Content/SettingsPanel/SettingsLayout/SoundRow" unique_id=401709912]
+custom_minimum_size = Vector2(52, 52)
+layout_mode = 2
+texture = ExtResource("2_r6d6q")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SoundLabel" type="Label" parent="SafeArea/Content/SettingsPanel/SettingsLayout/SoundRow" unique_id=1721651599]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Sound Effects"
+
+[node name="SoundSwitch" type="CheckButton" parent="SafeArea/Content/SettingsPanel/SettingsLayout/SoundRow" unique_id=219934336]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Enable or disable sound effects"
+focus_mode = 0
+alignment = 1
+
+[node name="SettingsSeparator" type="HSeparator" parent="SafeArea/Content/SettingsPanel/SettingsLayout" unique_id=1539948293]
+layout_mode = 2
+theme_override_constants/separation = 10
+theme_override_styles/separator = SubResource("StyleBoxLine_mnwos")
+
+[node name="SettingsPlaceholder" type="Label" parent="SafeArea/Content/SettingsPanel/SettingsLayout" unique_id=109736348]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Customize your experience."
+horizontal_alignment = 1
+
+[node name="ClickPlayer" type="AudioStreamPlayer" parent="." unique_id=517895079]
+stream = ExtResource("4_f4mfi")
+volume_db = -12.0
+
+[node name="SwitchPlayer" type="AudioStreamPlayer" parent="." unique_id=1133532558]
+stream = ExtResource("5_es4n0")
+volume_db = -12.0
