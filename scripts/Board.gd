@@ -20,7 +20,8 @@ signal game_finished(won: bool)
 
 var cells: Array = []
 
-const MIN_CELL_SIZE: int = 24
+## Nur Notbremse: die Feldgrenzen in GameSettings halten die Zellen größer
+const MIN_CELL_SIZE: int = 16
 const MAX_CELL_SIZE: int = 64
 
 @onready var reveal_player: AudioStreamPlayer = %RevealPlayer
@@ -89,23 +90,10 @@ func configure_board_size() -> void:
 	CELL_SIZE = clampi(int(floor(minf(cell_w, cell_h))), MIN_CELL_SIZE, MAX_CELL_SIZE)
 
 func configure_difficulty() -> void:
-	var difficulty: int = GameSettings.difficulty
-
-	match difficulty:
-		GameSettings.Difficulty.EASY:
-			WIDTH = 8
-			HEIGHT = 8
-			MINE_COUNT = 10
-
-		GameSettings.Difficulty.MEDIUM:
-			WIDTH = 10
-			HEIGHT = 10
-			MINE_COUNT = 15
-
-		GameSettings.Difficulty.HARD:
-			WIDTH = 12
-			HEIGHT = 12
-			MINE_COUNT = 30
+	var config: Dictionary = GameSettings.get_board_config()
+	WIDTH = config.columns
+	HEIGHT = config.rows
+	MINE_COUNT = config.mines
 
 func _ready() -> void:
 	randomize()
@@ -281,7 +269,9 @@ func show_game_over(won: bool) -> void:
 		var is_new_best: bool = GameSettings.submit_time(level, elapsed_seconds)
 
 		var lines: PackedStringArray = ["All mines cleared!", "Time: " + format_time(elapsed_seconds)]
-		if is_new_best and previous_best >= 0:
+		if not GameSettings.has_best_times(level):
+			lines.append("%d × %d · %d %s" % [WIDTH, HEIGHT, MINE_COUNT, "mine" if MINE_COUNT == 1 else "mines"])
+		elif is_new_best and previous_best >= 0:
 			lines.append("New best time! (before: %s)" % format_time(previous_best))
 		elif is_new_best:
 			lines.append("New best time!")
