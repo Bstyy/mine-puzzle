@@ -6,62 +6,32 @@ extends Control
 
 @onready var click_player: AudioStreamPlayer = $ClickPlayer
 
-var sound_enabled: bool = true
-
 const GAME_SCENE: String = "res://scenes/main.tscn"
 const SETTINGS_SCENE: String = "res://scenes/settings.tscn"
-const SETTINGS_PATH: String = "user://settings.cfg"
 
 func _ready() -> void:
-
-	var settings := ConfigFile.new()
-	settings.load(SETTINGS_PATH)
-	sound_enabled = settings.get_value("settings", "sound", true)
-
-	difficulty_select.clear()
-
-	difficulty_select.add_item("Easy")
-	difficulty_select.add_item("Medium")
-	difficulty_select.add_item("Hard")
-
-	var saved_difficulty: int = settings.get_value("game", "difficulty", 1)
-	saved_difficulty = clampi(saved_difficulty, 0, 2)
-	difficulty_select.select(saved_difficulty)
+	# Die Einträge (Easy, Medium, Hard) kommen aus der Szene
+	difficulty_select.select(GameSettings.difficulty)
 
 	difficulty_select.item_selected.connect(_on_difficulty_selected)
 	play_button.pressed.connect(_on_play_pressed)
 	settings_button.pressed.connect(_on_settings_pressed)
 
-func play_ui_click() -> void:
-	if sound_enabled:
+## Spielt den Klick-Sound und wartet, bis er fertig ist (falls Sound an).
+func play_ui_click_and_wait() -> void:
+	if GameSettings.sound_enabled:
 		click_player.play()
-
-func _on_play_pressed() -> void:
-	var difficulty: int = difficulty_select.selected
-
-	play_ui_click()
-	if sound_enabled:
 		await click_player.finished
 
-	# Die gewählte Schwierigkeit merken
-	get_tree().set_meta("difficulty", difficulty)
-
-	# Das vorhandene Spiel öffnen
+func _on_play_pressed() -> void:
+	await play_ui_click_and_wait()
 	get_tree().change_scene_to_file(GAME_SCENE)
 
 func _on_settings_pressed() -> void:
-
-	play_ui_click()
-	if sound_enabled:
-		await click_player.finished
-
+	await play_ui_click_and_wait()
 	get_tree().change_scene_to_file(SETTINGS_SCENE)
 
 func _on_difficulty_selected(index: int) -> void:
-	play_ui_click()
-
-	var config = ConfigFile.new()
-	config.load("user://settings.cfg")
-
-	config.set_value("game", "difficulty", index)
-	config.save("user://settings.cfg")
+	if GameSettings.sound_enabled:
+		click_player.play()
+	GameSettings.difficulty = index
