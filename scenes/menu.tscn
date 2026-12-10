@@ -161,6 +161,14 @@ popup/item_2/id = 2
 [node name="DifficultyInfo" type="HBoxContainer" parent="SafeArea/Content/MenuLayout/MenuPanel/PanelLayout" unique_id=1834458383]
 layout_mode = 2
 
+[node name="BestTimeLabel" type="Label" parent="SafeArea/Content/MenuLayout/MenuPanel/PanelLayout/DifficultyInfo" unique_id=1209384756]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.39607844, 0.9098039, 0.87058824, 1)
+text = "Best: --:--"
+horizontal_alignment = 1
+
 [node name="PlayButton" type="Button" parent="SafeArea/Content/MenuLayout/MenuPanel/PanelLayout" unique_id=41863440]
 unique_name_in_owner = true
 layout_mode = 2
