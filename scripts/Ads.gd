@@ -133,6 +133,11 @@ func _on_privacy_options_dismissed(_error: FormError) -> void:
 func _start_sdk_if_allowed() -> void:
 	if can_request_ads():
 		_start_sdk()
+	elif AdConfig.USE_TEST_ADS:
+		# Solange noch kein AdMob-Konto mit Einwilligungs-Mitteilung existiert,
+		# schlägt die Abfrage fehl. Test-Anzeigen trotzdem zeigen, damit man
+		# den Ablauf auf dem Gerät ausprobieren kann.
+		_start_sdk()
 
 
 func _start_sdk() -> void:
